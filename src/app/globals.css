@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* Fonts are loaded in app/layout.tsx with next/font and exposed as CSS variables. */
+@theme inline {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-bitter), ui-serif, Georgia, "Times New Roman", serif;
+}
+
+@theme {
+  /* Deep navy */
+  --color-navy-950: #071426;
+  --color-navy-900: #0b1d36;
+  --color-navy-800: #11294b;
+  --color-navy-700: #1a3a63;
+  --color-navy-600: #284f80;
+
+  /* Travel blue */
+  --color-jet-700: #0a5a8f;
+  --color-jet-600: #0b6ba8;
+  --color-jet-500: #1488cc;
+  --color-jet-300: #7cc3ec;
+  --color-jet-200: #b5ddf5;
+  --color-jet-100: #dbeefa;
+  --color-jet-50: #f0f8fd;
+
+  /* Warm yellow */
+  --color-sun-600: #e89b0c;
+  --color-sun-500: #ffb72b;
+  --color-sun-400: #ffc655;
+  --color-sun-200: #ffe3a3;
+  --color-sun-100: #fff4d9;
+
+  /* Light greys */
+  --color-cloud-50: #f8fafc;
+  --color-cloud-100: #f1f4f8;
+  --color-cloud-200: #e3e8ef;
+  --color-cloud-300: #ccd5e0;
+
+  /* Body text */
+  --color-ink-700: #2f4057;
+  --color-ink-600: #47586d;
+  --color-ink-500: #5d6e84;
+
+  /* The call card settles into place once, when the page loads. */
+  --animate-pass-in: pass-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+  /* The phone icon on the main call button rings briefly every few seconds. */
+  --animate-ring: ring 6s ease-in-out 2s infinite;
+
+  @keyframes pass-in {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem) rotate(-1.5deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) rotate(0);
+    }
+  }
+
+  @keyframes ring {
+    0%,
+    10%,
+    100% {
+      transform: rotate(0);
+    }
+    1.5% {
+      transform: rotate(-16deg);
+    }
+    3% {
+      transform: rotate(14deg);
+    }
+    4.5% {
+      transform: rotate(-10deg);
+    }
+    6% {
+      transform: rotate(8deg);
+    }
+    8% {
+      transform: rotate(-4deg);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keeps section headings clear of the sticky header after a menu click. */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  ::selection {
+    background-color: var(--color-sun-200);
+    color: var(--color-navy-900);
+  }
+
+  /* Keyboard focus: blue on light sections, yellow on dark ones. */
+  :focus-visible {
+    outline: 3px solid var(--color-jet-600);
+    outline-offset: 3px;
+  }
+
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-sun-400);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /*
+   * The call card is shaped like a boarding pass: two halves joined at a
+   * dashed tear line, with a round notch cut out of each side at the join.
+   */
+  .pass-top,
+  .pass-bottom {
+    --notch: 0.7rem;
+  }
+
+  .pass-top {
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 100%, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 100%, #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+
+  .pass-bottom {
+    -webkit-mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+    mask:
+      radial-gradient(circle var(--notch) at 0 0, #0000 97%, #000) left / 51% 100% no-repeat,
+      radial-gradient(circle var(--notch) at 100% 0, #0000 97%, #000) right / 51% 100% no-repeat;
+  }
+}
